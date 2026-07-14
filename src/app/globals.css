@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --panel-bg-canvas: #f3f4f6;
+  --panel-bg-base: #ffffff;
+  --panel-bg-elevated: #ffffff;
+  --panel-bg-soft: #f8fafc;
+  --panel-bg-hover: #eef1f5;
+  --panel-border: #e2e4e9;
+  --panel-border-strong: #c9ccd4;
+  --panel-text: #16181d;
+  --panel-text-muted: #565b66;
+  --panel-text-soft: #8b8f99;
+  --panel-shadow: 0 1px 3px 0 rgba(16, 18, 22, 0.06);
+
+  --panel-danger-bg: #fdecec;
+  --panel-danger-border: #f3c6c6;
+  --panel-danger-text: #a12a2a;
+  --panel-success-bg: #e8f8f1;
+  --panel-success-border: #b7e8d2;
+  --panel-success-text: #147a4d;
+  --panel-warning-bg: #fdf3e0;
+  --panel-warning-border: #f0dba8;
+  --panel-warning-text: #8a5b0a;
+  --panel-info-bg: #e9f4fd;
+  --panel-info-border: #bfe0f7;
+  --panel-info-text: #1a5f8e;
+
+  --panel-radius-card: 14px;
+  --panel-radius-lg: 12px;
+  --panel-radius-md: 10px;
+  --panel-radius-sm: 8px;
+}
+
+[data-theme="dark"] {
+  --panel-bg-canvas: #000000;
+  --panel-bg-base: #000000;
+  --panel-bg-elevated: #050505;
+  --panel-bg-soft: rgba(255, 255, 255, 0.045);
+  --panel-bg-hover: rgba(255, 255, 255, 0.075);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --panel-border-strong: rgba(255, 255, 255, 0.18);
+  --panel-text: #ffffff;
+  --panel-text-muted: #a1a1aa;
+  --panel-text-soft: #63637a;
+  --panel-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+
+  --panel-danger-bg: #2a1619;
+  --panel-danger-border: #5c2a31;
+  --panel-danger-text: #ffd8dc;
+  --panel-success-bg: rgba(16, 185, 129, 0.12);
+  --panel-success-border: rgba(16, 185, 129, 0.28);
+  --panel-success-text: #6ee7b7;
+  --panel-warning-bg: rgba(245, 158, 11, 0.12);
+  --panel-warning-border: rgba(245, 158, 11, 0.28);
+  --panel-warning-text: #f4d69b;
+  --panel-info-bg: rgba(56, 189, 248, 0.12);
+  --panel-info-border: rgba(56, 189, 248, 0.28);
+  --panel-info-text: #7dd3fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --panel-bg-canvas: #000000;
+    --panel-bg-base: #000000;
+    --panel-bg-elevated: #050505;
+    --panel-bg-soft: rgba(255, 255, 255, 0.045);
+    --panel-bg-hover: rgba(255, 255, 255, 0.075);
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --panel-border-strong: rgba(255, 255, 255, 0.18);
+    --panel-text: #ffffff;
+    --panel-text-muted: #a1a1aa;
+    --panel-text-soft: #63637a;
+    --panel-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+  }
+}
+
+html,
+body {
+  background: var(--panel-bg-canvas);
+  color: var(--panel-text);
+}
+
+* {
+  border-color: var(--panel-border);
+}

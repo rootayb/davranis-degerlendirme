@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+  // Paketin farklı işletim sistemlerinde de çalışabilmesi için
+  // birden fazla platformun sorgu motoru üretilir.
+  binaryTargets = ["native", "darwin", "darwin-arm64", "windows", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Davranışı izlenen kişi (öğrenci, danışan vb.). Bu modül tek başına
+// çalıştığında kendi kayıtlarını burada tutar; bir host projeye entegre
+// edilirken bu tabloya host'un kendi "kişi" tablosuyla eşleşen bir id
+// (örn. externalId) eklenerek köprü kurulabilir.
+model Student {
+  id        String   @id @default(cuid())
+  firstName String
+  lastName  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  behaviors StudentBehavior[]
+  abcLogs   AbcLog[]
+}
+
+// Öğrenci için tanımlanan, izlenecek hedef davranış.
+model StudentBehavior {
+  id           String   @id @default(cuid())
+  studentId    String
+  name         String
+  // "duration" | "frequency"
+  trackingType String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  student Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  abcLogs AbcLog[]
+
+  @@index([studentId])
+}
+
+// Uygulamalı Davranış Analizi (ABC modeli) gözlem kaydı: bir davranış
+// örneğinin ne zaman, ne kadar/kaç kez, hangi öncül (Antecedent) ve
+// sonuç (Consequence) ile gerçekleştiğinin kaydı.
+model AbcLog {
+  id                 String   @id @default(cuid())
+  studentId          String
+  behaviorId         String
+  timestamp          DateTime @default(now())
+  durationSeconds    Int      @default(0)
+  frequency          Int      @default(1)
+  lessonName         String?
+  subTopic           String?
+  classSize          Int?
+  antecedentTag      String?
+  antecedentDisplay  String?
+  consequenceTag     String?
+  consequenceDisplay String?
+  teacherNotes       String?
+  inferredFunction   String?
+  confidenceScore    Float?
+  // Kaydı giren kişinin serbest metin adı/etiketi (host sistemde bir
+  // kullanıcı hesabı zorunlu değil; bu yüzden FK yerine düz metin).
+  recordedBy         String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  student  Student         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  behavior StudentBehavior @relation(fields: [behaviorId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([behaviorId])
+}

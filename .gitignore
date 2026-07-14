@@ -1,0 +1,32 @@
+/node_modules
+/.next/
+/out/
+/build
+/dist/
+.DS_Store
+*.pem
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env dosyaları — gizli anahtarlar içerir, asla commit edilmez
+.env*
+!.env.example
+
+# yerel veritabanı — kişisel veriler içerir, asla commit edilmez
+prisma/dev.db
+prisma/*.db
+prisma/*.db-journal
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel
+.vercel
+
+# Claude Code yerel oturum dosyaları
+.claude/projects/
+.claude/worktrees/
